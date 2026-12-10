@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TNN &#8211; Inscription / Registration</title>
+<style>
+:root{--bg:#15171c;--card:#1f2228;--field:#16181d;--line:#3a3f48;--text:#f1f2f4;--muted:#a9adb5;--accent:#d4a72c;--notice:#2a2412;color-scheme:dark}
+@media (prefers-color-scheme: light){:root{--bg:#f3f4f6;--card:#fff;--field:#fafafa;--line:#cfd3da;--text:#1b1d22;--muted:#555b66;--accent:#8a6a00;--notice:#fff6d6;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:560px;margin:0 auto;padding:20px 16px 32px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{font-weight:900;font-size:2.2rem;letter-spacing:.12em;color:var(--accent);border:3px solid var(--accent);padding:0 .35em;border-radius:6px;line-height:1.3}
+.lang button{background:none;border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:6px;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--accent);color:#111;border-color:var(--accent)}
+h1{margin:8px 0 12px;font-size:1.8rem}
+.notice{background:var(--notice);border-left:5px solid var(--accent);padding:14px 16px;border-radius:6px;font-weight:600;font-size:1.05rem}
+.notice p{margin:4px 0}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+label.f{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],input[type=number],input[type=email],select,textarea{width:100%;padding:12px;font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radios{display:flex;gap:20px;padding:4px 0}
+.radios label{display:flex;gap:6px;align-items:center}
+.extra{display:none;border-left:3px solid var(--accent);padding-left:12px;margin-top:4px}
+.extra.on{display:block}
+.consent{display:flex;gap:10px;margin-top:18px}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px}
+button[type=submit]{width:100%;margin-top:20px;padding:14px;font:inherit;font-weight:700;background:var(--accent);color:#111;border:0;border-radius:10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+footer p{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand">TNN</span>
+  <div class="lang"><button type="button" data-l="fr" aria-pressed="true">FR</button> <button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+
+<h1 data-fr="Inscription" data-en="Registration">Inscription</h1>
+<div class="notice">
+  <p data-fr="Aucun num&#233;ro de t&#233;l&#233;phone n&#8217;est demand&#233;." data-en="No phone number is required.">Aucun num&#233;ro de t&#233;l&#233;phone n&#8217;est demand&#233;.</p>
+  <p data-fr="R&#233;serv&#233; aux personnes de 18 ans et plus." data-en="For people aged 18 and over only.">R&#233;serv&#233; aux personnes de 18 ans et plus.</p>
+  <p data-fr="Vous serez contact&#233; par e-mail le moment venu." data-en="You will be contacted by email in due course.">Vous serez contact&#233; par e-mail le moment venu.</p>
+  <p data-fr="L&#8217;inscription est gratuite : aucune somme ne vous sera demand&#233;e." data-en="Registration is free: you will never be asked for money.">L&#8217;inscription est gratuite : aucune somme ne vous sera demand&#233;e.</p>
+</div>
+
+<form id="f" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="1fafba49-0db0-4533-aa72-59c4135bf824">
+  <input type="hidden" name="subject" value="Nouveau dossier TNN">
+  <input type="hidden" name="from_name" value="Formulaire TNN">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+  <label class="f" for="nom" data-fr="Nom" data-en="Name">Nom</label>
+  <input type="text" id="nom" name="Nom" required>
+
+  <label class="f" data-fr="Sexe" data-en="Sex">Sexe</label>
+  <div class="radios">
+    <label><input type="radio" name="Sexe" value="F&#233;minin" required> <span data-fr="F&#233;minin" data-en="Female">F&#233;minin</span></label>
+    <label><input type="radio" name="Sexe" value="Masculin"> <span data-fr="Masculin" data-en="Male">Masculin</span></label>
+  </div>
+
+  <label class="f" data-fr="Type de formation" data-en="Type of training">Type de formation</label>
+  <div class="radios">
+    <label><input type="radio" name="Formation" value="Militaire" required> <span data-fr="Militaire" data-en="Military">Militaire</span></label>
+    <label><input type="radio" name="Formation" value="Cadre"> <span data-fr="Cadre" data-en="Management">Cadre</span></label>
+  </div>
+
+  <div class="row">
+    <div><label class="f" for="age" data-fr="&#194;ge actuel" data-en="Current age">&#194;ge actuel</label>
+    <input type="number" id="age" name="&#194;ge" min="18" max="120" required></div>
+    <div><label class="f" for="region" data-fr="R&#233;gion" data-en="Region">R&#233;gion</label>
+    <input type="text" id="region" name="R&#233;gion" required></div>
+  </div>
+
+  <label class="f" for="malade" data-fr="&#202;tes-vous malade / sous m&#233;dicaments ?" data-en="Are you ill / on medication?">&#202;tes-vous malade / sous m&#233;dicaments ?</label>
+  <select id="malade" name="Malade" data-show="x-malade">
+    <option value="Non" data-fr="Non" data-en="No">Non</option>
+    <option value="Oui" data-fr="Oui" data-en="Yes">Oui</option>
+  </select>
+  <div class="extra" id="x-malade">
+    <label class="f" for="maladie" data-fr="Quelle maladie ?" data-en="Which illness?">Quelle maladie ?</label>
+    <textarea id="maladie" name="Maladie"></textarea>
+    <label class="f" for="medoc" data-fr="Quels m&#233;dicaments prenez-vous ?" data-en="Which medication do you take?">Quels m&#233;dicaments prenez-vous ?</label>
+    <textarea id="medoc" name="M&#233;dicaments"></textarea>
+  </div>
+
+  <label class="f" for="allergie" data-fr="Avez-vous des allergies ?" data-en="Do you have any allergies?">Avez-vous des allergies ?</label>
+  <select id="allergie" name="Allergies" data-show="x-allergie">
+    <option value="Non" data-fr="Non" data-en="No">Non</option>
+    <option value="Oui" data-fr="Oui" data-en="Yes">Oui</option>
+  </select>
+  <div class="extra" id="x-allergie">
+    <label class="f" for="allerg" data-fr="&#192; quoi &#234;tes-vous allergique ?" data-en="What are you allergic to?">&#192; quoi &#234;tes-vous allergique ?</label>
+    <textarea id="allerg" name="Pr&#233;cision allergies"></textarea>
+  </div>
+
+  <label class="f" for="mail" data-fr="E-mail" data-en="Email">E-mail</label>
+  <input type="email" id="mail" name="email" required>
+
+  <label class="consent"><input type="checkbox" required>
+    <span data-fr="J&#8217;accepte que ces informations, y compris de sant&#233;, soient transmises uniquement au responsable central." data-en="I agree that this information, including health data, is sent only to the central coordinator.">J&#8217;accepte que ces informations, y compris de sant&#233;, soient transmises uniquement au responsable central.</span></label>
+
+  <button type="submit" data-fr="Envoyer mon inscription" data-en="Send my registration">Envoyer mon inscription</button>
+</form>
+
+<footer>
+  <p>&#169; 2026 TNN. Tous droits r&#233;serv&#233;s. Toute reproduction, m&#234;me partielle, est interdite sans autorisation.</p>
+  <p>&#169; 2026 TNN. All rights reserved. No reproduction, even partial, without permission.</p>
+</footer>
+</main>
+<script>
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-'+l+']').forEach(e=>e.textContent=e.dataset[l]);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('select[data-show]').forEach(s=>{
+  const box=document.getElementById(s.dataset.show);
+  s.onchange=()=>{const on=s.value==='Oui';box.classList.toggle('on',on);box.querySelectorAll('textarea').forEach(t=>t.required=on);};
+});
+</script>
+</body>
+</html>
